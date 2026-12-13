@@ -1,4 +1,4 @@
-FROM node:22-alpine AS build
+FROM node:22.24.0-alpine AS build
 WORKDIR /app
 
 # Install all workspace dependencies in one go (cached until a manifest changes)
@@ -12,7 +12,7 @@ COPY . .
 RUN npm run build \
  && npm ci --omit=dev --workspace server --include-workspace-root=false
 
-FROM node:22-alpine
+FROM node:22.24.0-alpine
 WORKDIR /app
 ENV NODE_ENV=production PORT=3001
 
